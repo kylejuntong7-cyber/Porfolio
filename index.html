@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: #1a1a2e;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 5rem 5%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        #hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-top: 0;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-text h1 span {
+            color: #00d4ff;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInLeft 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInLeft 1s ease 0.4s backwards;
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            animation: fadeInRight 1s ease;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+            overflow: hidden;
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .hero-image:hover {
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.8), 
+                        0 0 80px rgba(0, 212, 255, 0.6),
+                        0 20px 60px rgba(0, 212, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #about {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #00d4ff;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            color: #00d4ff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .about-image:hover {
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.8), 
+                        0 0 80px rgba(0, 212, 255, 0.6),
+                        0 20px 60px rgba(0, 212, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #projects {
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem 3rem;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .close {
+            color: white;
+            position: absolute;
+            right: 3rem;
+            top: 2rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .image-gallery {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-container {
+            display: flex;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c2c2c;
+        }
+
+        .gallery-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            z-index: 5;
+        }
+
+        .gallery-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .gallery-prev {
+            left: 20px;
+        }
+
+        .gallery-next {
+            right: 20px;
+        }
+
+        .gallery-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .gallery-dot.active {
+            background: white;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h4 {
+            color: #1a1a2e;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #00d4ff;
+            padding-left: 1rem;
+        }
+
+        .modal-section p, .modal-section ul {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .modal-section li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .modal-section li:before {
+            content: "▹";
+            color: #00d4ff;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .modal-tech {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .modal-tech-tag {
+            background: #f0f0f0;
+            color: #1a1a2e;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-btn {
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .project-card:nth-child(2) .project-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .project-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: #f0f0f0;
+            color: #1a1a2e;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        #contact {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        #contact h2 {
+            color: white;
+        }
+
+        #contact .section-subtitle {
+            color: #00d4ff;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #00d4ff;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item span {
+            font-size: 1.5rem;
+        }
+
+        footer {
+            background: #0f0f1e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content, .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .modal-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .image-gallery {
+                height: 300px;
+            }
+
+            .gallery-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Portfolio</div>
+            <ul>
+                <li><a onclick="scrollToSection('hero')">Home</a></li>
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hi, I'm <span>Raymond Kyle</span></h1>
+                    <p>IT Student & Aspiring Software Developer passionate about creating innovative solutions and building impactful applications.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('projects')">View My Work</button>
+                        <button class="btn-secondary" onclick="scrollToSection('contact')">Contact Me</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.imgur.com/ZrPo9rC.png" alt="Avatar" onerror="this.parentElement.innerHTML='💻'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="section-subtitle">Get to know me better</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a dedicated 4th-year Information Technology student with a growing passion for UI/UX design and technology innovation. Currently completing my degree, I am eager to apply my academic knowledge and design skills in a professional setting through this UI/UX internship opportunity.</p>
+                    <p>Throughout my studies, I have developed a basic yet solid foundation in user interface design, user experience principles, web development, and software engineering. I enjoy exploring how design and functionality work together to create intuitive and engaging digital experiences.</p>
+                    <p>I am a quick learner, detail-oriented, and highly motivated to improve my design and problem-solving abilities. I value collaboration and am excited to contribute to meaningful UI/UX projects while continuing to grow as a future IT professional and designer.</p>
+                </div>
+                <div class="about-image">
+                    <img src="" alt="Avatar" onerror="this.parentElement.innerHTML='🚀'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+            <div class="projects-grid">
+                <div class="project-card" onclick="openModal('project1')">
+                    <div class="project-image">📱</div>
+                    <div class="project-content">
+                        <h3>Lingua Learn App</h3>
+                        <p>A mobile language learning application designed for City College of Tagaytay HM students to learn Japanese, Mandarin, French, and Spanish through interactive lessons and exercises.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">Dart</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" onclick="openModal('project2')">
+                    <div class="project-image">☕️</div>
+                    <div class="project-content">
+                        <h3>Kapeko White - Coffee Shop Ordering System</h3>
+                        <p>A full-featured online ordering system for a Filipino coffee shop, featuring customer accounts, menu browsing, cart management, and order tracking. Celebrates local coffee culture with an elegant, user-friendly interface.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">HTML/CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">XAMPP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p class="section-subtitle">Feel free to reach out!</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>I'm currently looking for internship opportunities and would love to discuss how I can contribute to your team. Feel free to reach out!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <span>raymondkyle.juntong@citycollegeoftagaytay.edu.ph</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📱</span>
+                            <span>+63 927 471 4690</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>Silang, Cavite, Philippines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Raymond Kyle. All rights reserved.</p>
+    </footer>
+
+    <div id="project1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('project1')">&times;</span>
+                <h3>Lingua Learn App</h3>
+                <p>Mobile language learning application for hospitality students</p>
+            </div>
+            <div class="modal-body">
+                <div class="image-gallery">
+                    <div class="gallery-container" id="gallery1">
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/NXtaiNL.jpeg" alt="Lingua Learn Splash Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/2iaqbZX.jpeg" alt="Welcome Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/BHyL4ke.jpeg" alt="Day Streak Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/U9mcG3e.jpeg" alt="Dashboard with Stats">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/Kya9oZX.jpeg" alt="Japanese Language Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/XyCe9Td.jpeg" alt="French Language Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/QUmQQ9I.jpeg" alt="Spanish Language Screen">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/U4Z5tlO.jpeg" alt="Mandarin Language Screen">
+                        </div>
+                    </div>
+                    <button class="gallery-nav gallery-prev" onclick="changeSlide('gallery1', -1)">‹</button>
+                    <button class="gallery-nav gallery-next" onclick="changeSlide('gallery1', 1)">›</button>
+                    <div class="gallery-indicators" id="indicators1"></div>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Project Overview</h4>
+                    <p>Lingua Learn is a mobile language learning application developed specifically for Hotel Management students at City College of Tagaytay. The app provides comprehensive language courses in Japanese, Mandarin, French, and Spanish, tailored to help hospitality students communicate effectively with international guests and enhance their career opportunities in the global tourism industry.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Four language courses: Japanese, Mandarin, French, and Spanish</li>
+                        <li>Interactive lessons with audio pronunciations</li>
+                        <li>Vocabulary building exercises and flashcards</li>
+                        <li>Hospitality-focused phrases and scenarios</li>
+                        <li>Progress tracking and achievement system</li>
+                        <li>Offline access with SQLite local database</li>
+                        <li>Quiz and assessment modules for each language</li>
+                        <li>User-friendly interface optimized for mobile learning</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies Used</h4>
+                    <div class="modal-tech">
+                        <span class="modal-tech-tag">Flutter</span>
+                        <span class="modal-tech-tag">Dart</span>
+                        <span class="modal-tech-tag">SQLite</span>
+                        <span class="modal-tech-tag">VS Code</span>
+                        <span class="modal-tech-tag">Android Studio</span>
+                    </div>
+                </div>
+
+                <div class="modal-links">
+                    <a href="#" class="modal-btn">View Demo</a>
+                    <a href="#" class="modal-btn" style="background: #1a1a2e; color: white;">GitHub Repository</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('project2')">&times;</span>
+                <h3>Kapeko White - Coffee Shop Ordering System</h3>
+                <p>Filipino coffee shop web application with online ordering</p>
+            </div>
+            <div class="modal-body">
+                <div class="image-gallery">
+                    <div class="gallery-container" id="gallery2">
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/UpPTPIq.png" alt="Kapeko White Homepage" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 1: Homepage with Hero Section</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/HVTkrQo.png" alt="Story Page" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 2: Our Story Page</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/oe0Wd4I.png" alt="Welcome Promo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 3: 50% Off Welcome Promo</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/Zjem9W0.png" alt="Login Modal" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 4: Login Modal</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/ZSBsBh2.jpeg" alt="Customer Dashboard" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 5: Customer Dashboard</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/oGHmcB6.jpeg" alt="Coffee Menu" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 6: Coffee Menu</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/1gKvtXD.jpeg" alt="Delights Menu" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 7: Delights Menu</div>'">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://i.imgur.com/QSIEWjT.png" alt="Order Summary" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color:white;text-align:center;padding:2rem;\'>Image 8: Order Summary Cart</div>'">
+                        </div>
+                    </div>
+                    <button class="gallery-nav gallery-prev" onclick="changeSlide('gallery2', -1)">‹</button>
+                    <button class="gallery-nav gallery-next" onclick="changeSlide('gallery2', 1)">›</button>
+                    <div class="gallery-indicators" id="indicators2"></div>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Project Overview</h4>
+                    <p>Kapeko White is a comprehensive online ordering system for a Filipino coffee shop built with HTML, CSS, JavaScript, PHP, and MySQL (XAMPP). This web application celebrates Filipino coffee culture and hospitality, featuring customer registration, menu browsing across multiple categories (Coffee, Delights, Frappe, Snacks), shopping cart functionality, and order management. The system includes a beautiful, responsive design with a warm, inviting aesthetic that reflects the "bahay" (home) atmosphere of Filipino coffee culture.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Customer registration and secure login system with session management</li>
+                        <li>Elegant homepage with Filipino coffee culture storytelling</li>
+                        <li>Welcome promo offering 50% off for new sign-ups</li>
+                        <li>Multiple menu categories: Coffee, Delights, Frappe, and Snacks</li>
+                        <li>Interactive product cards with images, descriptions, and pricing</li>
+                        <li>Real-time shopping cart with quantity adjustments</li>
+                        <li>Order summary modal with item management</li>
+                        <li>Order tracking and history viewing</li>
+                        <li>Responsive design optimized for desktop and mobile devices</li>
+                        <li>Beautiful UI with warm brown/beige color scheme</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies Used</h4>
+                    <div class="modal-tech">
+                        <span class="modal-tech-tag">HTML5</span>
+                        <span class="modal-tech-tag">CSS3</span>
+                        <span class="modal-tech-tag">JavaScript</span>
+                        <span class="modal-tech-tag">PHP</span>
+                        <span class="modal-tech-tag">MySQL</span>
+                        <span class="modal-tech-tag">XAMPP</span>
+                        <span class="modal-tech-tag">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Database Structure</h4>
+                    <p>The system uses MySQL database with the following main tables:</p>
+                    <ul>
+                        <li><strong>users</strong> - Customer account information (email, password, name, phone, address)</li>
+                        <li><strong>products</strong> - Menu items across categories (name, description, price, category, image_url)</li>
+                        <li><strong>orders</strong> - Order records (customer_id, total_amount, status, order_date, delivery_address)</li>
+                        <li><strong>order_items</strong> - Individual items in each order (order_id, product_id, quantity, unit_price)</li>
+                        <li><strong>categories</strong> - Product categories (Coffee, Delights, Frappe, Snacks)</li>
+                        <li><strong>admin</strong> - Admin account credentials for order management and reporting</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technical Implementation</h4>
+                    <p><strong>Frontend:</strong> Built with semantic HTML5, custom CSS3 with animations and transitions, and vanilla JavaScript for interactive features including modal dialogs, cart management, form validation, and dynamic content loading.</p>
+                    <p><strong>Backend:</strong> PHP handles server-side logic including user authentication with password hashing (password_hash/password_verify), session management, MySQLi database operations with prepared statements, order processing, and AJAX endpoints for real-time updates.</p>
+                    <p><strong>Database:</strong> MySQL database managed through XAMPP's phpMyAdmin, with properly normalized tables, foreign key relationships for data integrity, and indexes for optimized queries.</p>
+                    <p><strong>Design:</strong> The interface features a warm, inviting color palette inspired by coffee and Filipino hospitality, with smooth animations, hover effects, and a fully responsive layout that adapts beautifully to all screen sizes.</p>
+                </div>
+
+                <div class="modal-links">
+                    <a href="#" class="modal-btn">View Live Demo</a>
+                    <a href="#" class="modal-btn" style="background: #1a1a2e; color: white;">GitHub Repository</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const galleries = {
+            gallery1: { currentSlide: 0, totalSlides: 8 },
+            gallery2: { currentSlide: 0, totalSlides: 8 }
+        };
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            const galleryNum = modalId.replace('project', '');
+            const galleryId = `gallery${galleryNum}`;
+            initGallery(galleryId, galleryNum);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function initGallery(galleryId, indicatorId) {
+            const indicatorsContainer = document.getElementById(`indicators${indicatorId}`);
+            indicatorsContainer.innerHTML = '';
+            const totalSlides = galleries[galleryId].totalSlides;
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(galleryId, i);
+                indicatorsContainer.appendChild(dot);
+            }
+        }
+
+        function changeSlide(galleryId, direction) {
+            const gallery = galleries[galleryId];
+            gallery.currentSlide += direction;
+            if (gallery.currentSlide < 0) {
+                gallery.currentSlide = gallery.totalSlides - 1;
+            } else if (gallery.currentSlide >= gallery.totalSlides) {
+                gallery.currentSlide = 0;
+            }
+            updateGallery(galleryId);
+        }
+
+        function goToSlide(galleryId, slideIndex) {
+            galleries[galleryId].currentSlide = slideIndex;
+            updateGallery(galleryId);
+        }
+
+        function updateGallery(galleryId) {
+            const container = document.getElementById(galleryId);
+            const gallery = galleries[galleryId];
+            const offset = -gallery.currentSlide * 100;
+            container.style.transform = `translateX(${offset}%)`;
+            const indicatorId = galleryId.replace('gallery', '');
+            const dots = document.querySelectorAll(`#indicators${indicatorId} .gallery-dot`);
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === gallery.currentSlide);
+            });
+        }
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleries = document.querySelectorAll('.image-gallery');
+            galleries.forEach(gallery => {
+                gallery.addEventListener('touchstart', e => {
+                    touchStartX = e.changedTouches[0].screenX;
+                });
+                gallery.addEventListener('touchend', e => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe(gallery);
+                });
+            });
+        });
+
+        function handleSwipe(gallery) {
+            const galleryId = gallery.querySelector('.gallery-container').id;
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(galleryId, 1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(galleryId, -1);
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .about-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html
